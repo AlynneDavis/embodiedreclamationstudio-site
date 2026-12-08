@@ -1,0 +1,61 @@
+<!--
+path: /contact/
+title: Contact & Discovery Calls
+description: Get in touch with Embodied Reclamation Studio or schedule a free, no-pressure discovery call with Alynne Davis about coaching, the Series, community or professional education.
+eyebrow: Contact
+h1: The first step is a conversation.
+lead: Tell me a little about what you are looking for. I will write back to set up a relaxed, no-pressure discovery call.
+-->
+<section class="section bg-parchment">
+  <div class="wrap g2 top">
+    <div>
+      <form class="form" id="studio-contact">
+        <div class="row">
+          <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+          <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="row">
+          <div><label for="phone">Phone <span class="muted small">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div><label for="interest">What are you drawn to?</label>
+            <select id="interest" name="interest">
+              <option>1:1 coaching</option>
+              <option>The Embodied Reclamation Series</option>
+              <option>Reclamation Circle</option>
+              <option>Conscious Dating Collective</option>
+              <option>Workshops and retreats</option>
+              <option>Professional education</option>
+              <option>The Creative Studio</option>
+              <option>Not sure yet</option>
+            </select></div>
+        </div>
+        <div><label for="message">What would you like me to know?</label><textarea id="message" name="message" required placeholder="A few sentences is plenty. It does not have to be polished."></textarea></div>
+        <label class="check"><input type="checkbox" name="newsletter" value="yes"> Send me letters from the Studio too</label>
+        <input class="hp" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div><button class="btn btn-navy" type="submit" style="border:0">Send</button></div>
+        <p class="hint">Please do not share anything urgent or private here. This form is not monitored around the clock.</p>
+      </form>
+      <div class="form-msg ok" tabindex="-1" role="status"><p style="margin:0;font:italic 400 24px/1.4 var(--italic);color:var(--teal)">Thank you. Your message is on its way, and I will be in touch soon.</p></div>
+      <div class="form-msg err" role="alert"><p style="margin:0">Something went wrong sending your message. Please try again in a moment.</p></div>
+    </div>
+    <div class="stack">
+      <div class="note-box">
+        <p><strong>What a discovery call is.</strong> A free, relaxed conversation where we explore what you are longing for and whether coaching, the Series, or something else is the right support for you right now. No commitment. Nothing you have to explain perfectly.</p>
+      </div>
+      <div class="note-box">
+        <p><strong>Coaching, not therapy.</strong> Embodied Reclamation Studio offers coaching and education. If you are looking for therapy in North Carolina or South Carolina, please visit <a href="https://alynnedavis.com">Alynne Davis, PLLC</a>.</p>
+        <p>If you are in crisis, please call or text <a href="tel:988">988</a>.</p>
+      </div>
+      <div class="note-box">
+        <p><strong>Elsewhere</strong></p>
+        <p>{{link:substack|Letters on Substack}}</p>
+        <p>{{link:instagram|Instagram}}</p>
+        <p>{{link:facebook|Facebook}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  // Pre-select the interest when arriving from a "Join" or "Tell me more" button.
+  (function () { var v = new URLSearchParams(location.search).get('interest'); var s = document.getElementById('interest');
+    if (v && s) for (var i = 0; i < s.options.length; i++) if (s.options[i].text.toLowerCase() === v.toLowerCase()) s.selectedIndex = i; })();
+</script>
