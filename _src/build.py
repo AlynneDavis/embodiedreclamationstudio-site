@@ -38,7 +38,7 @@ LINKS = {
     'substack': 'https://embodiedreclamation.substack.com',
     'facebook': 'https://www.facebook.com/Embodiedreclamationstudio',
     'etsy': 'https://www.etsy.com/shop/SoulArtByAlynneDavis',
-    'amazon': '',     # Amazon listing / author page
+    'amazon': 'https://www.amazon.com/dp/B0G2Y7GSW2',  # Soul Nourishment journal
     'ten_minutes': 'https://alynnedavis.com/ten-minutes/',
 }
 
