@@ -37,7 +37,7 @@ LINKS = {
     'instagram': 'https://www.instagram.com/alynnedavis.counseling/',
     'substack': 'https://embodiedreclamation.substack.com',
     'facebook': 'https://www.facebook.com/Embodiedreclamationstudio',
-    'etsy': '',       # Etsy shop
+    'etsy': 'https://www.etsy.com/shop/SoulArtByAlynneDavis',
     'amazon': '',     # Amazon listing / author page
     'ten_minutes': 'https://alynnedavis.com/ten-minutes/',
 }
