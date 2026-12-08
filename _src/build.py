@@ -36,7 +36,7 @@ NAV = [
 LINKS = {
     'instagram': 'https://www.instagram.com/alynnedavis.counseling/',
     'substack': 'https://embodiedreclamation.substack.com',
-    'facebook': '',   # Embodied Reclamation Studio Facebook page
+    'facebook': 'https://www.facebook.com/Embodiedreclamationstudio',
     'etsy': '',       # Etsy shop
     'amazon': '',     # Amazon listing / author page
     'ten_minutes': 'https://alynnedavis.com/ten-minutes/',
