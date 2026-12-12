@@ -14,12 +14,9 @@ To change something: edit the file in `_src/pages/`, then run `python3 _src/buil
 
 ## Still needed from Alynne
 
-Fill these in near the top of `_src/build.py` (`LINKS`) and rebuild. Until then the site shows "(link needed)":
+Social and shop links live near the top of `_src/build.py` (`LINKS`). An empty one shows "(link needed)".
 
-- Facebook page address
-- Etsy shop address
-- Amazon address
-- Studio email (once it exists in Zoho), if it should appear on the site
+Nothing right now. Studio email: hello@embodiedreclamationstudio.com (footer and Contact page).
 
 ## Forms
 
