@@ -42,6 +42,10 @@ LINKS = {
     'ten_minutes': 'https://alynnedavis.com/ten-minutes/',
 }
 
+import hashlib as _hl
+ASSET_V = _hl.md5((open(os.path.join(ROOT, 'assets/css/site.css'), 'rb').read() + open(os.path.join(ROOT, 'assets/js/site.js'), 'rb').read())).hexdigest()[:8]
+
+
 def link(key, label, cls=''):
     url = LINKS.get(key)
     c = f' class="{cls}"' if cls else ''
@@ -77,8 +81,8 @@ def head(meta):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Jost:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/site.css">
-  <script src="/assets/js/site.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v={ASSET_V}">
+  <script src="/assets/js/site.js?v={ASSET_V}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
