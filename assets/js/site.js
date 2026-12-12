@@ -68,6 +68,9 @@
     fd.append('Last Name', last);
     fd.append('Email', String(data.get('email') || ''));
     fd.append('Phone', String(data.get('phone') || ''));
+    // Own Lead Source so studio leads can be filtered and get their own
+    // auto-reply. Needs "Embodied Reclamation Studio" in the CRM Lead Source picklist.
+    fd.append('Lead Source', 'Embodied Reclamation Studio');
     fd.append('Description', body);
     btn.disabled = true; btn.textContent = 'Sending…';
     fetch('https://crm.zoho.com/crm/WebToLeadForm', { method: 'POST', body: fd, mode: 'no-cors' })
