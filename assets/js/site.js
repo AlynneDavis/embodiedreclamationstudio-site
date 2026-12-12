@@ -46,7 +46,9 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var data = new FormData(form);
-    if (data.get('company_website')) return; // bot trap
+    // Bot trap. Browser autofill can fill this hidden box for real people,
+    // so flag the lead instead of silently dropping it.
+    var trapped = !!data.get('hp_extra');
     var ok = form.parentNode.querySelector('.form-msg.ok');
     var err = form.parentNode.querySelector('.form-msg.err');
     var btn = form.querySelector('button[type="submit"]');
@@ -58,6 +60,7 @@
       '• Interested in: ' + (data.get('interest') || 'Not given') + '\n' +
       '• Letters by email: ' + (data.get('newsletter') ? 'Yes please' : 'No') + '\n\n' +
       '▸ Message: ' + (data.get('message') || '');
+    if (trapped) body = '[FLAGGED: hidden bot-trap field was filled]\n\n' + body;
     if (Date.now() - loadedAt < 3000) body = '[FLAGGED: possible automated submission]\n\n' + body;
     var fd = new FormData();
     fd.append('xnQsjsdp', '8425ac2239dca3158a6dc88baeb011135c65cfdb091276a6084ec8fcaf555b26');
