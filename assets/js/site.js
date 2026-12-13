@@ -37,6 +37,41 @@
   });
 })();
 
+// Studio Letters (Zoho Campaigns list). Posts the web-optin into a hidden
+// iframe, the same way Zoho's own embed does; fetch() is blocked by CORS here.
+function subscribeToStudioLetters(email, first, last) {
+  try {
+    var host = 'zujep-zgpm.maillist-manage.com';
+    var frame = document.getElementById('zc-optin-sink');
+    if (!frame) {
+      frame = document.createElement('iframe');
+      frame.id = 'zc-optin-sink'; frame.name = 'zc-optin-sink';
+      frame.style.display = 'none';
+      document.body.appendChild(frame);
+    }
+    var f = document.createElement('form');
+    f.method = 'POST'; f.action = 'https://' + host + '/weboptin.zc';
+    f.target = 'zc-optin-sink'; f.style.display = 'none';
+    var fields = {
+      CONTACT_EMAIL: email, FIRSTNAME: first || '', LASTNAME: last || '',
+      zcld: '112b6b96937e6afa1', zctd: '112b6b96937a107a9', zx: '133b9bf30',
+      zc_formIx: '3ze3e6758228146c51143cb829bf2e9a3ecc325240704c3ff91ca0ab6d94f3452a',
+      viewFrom: 'URL_ACTION', zcvers: '3.0', submitType: 'optinCustomView',
+      mode: 'OptinCreateView', formType: 'QuickForm', zc_trackCode: 'ZCFORMVIEW',
+      oldListIds: '', emailReportId: '', document_domain: '', zc_Url: host,
+      new_optin_response_in: '0', duplicate_optin_response_in: '0'
+    };
+    Object.keys(fields).forEach(function (k) {
+      var i = document.createElement('input');
+      i.type = 'hidden'; i.name = k; i.value = fields[k];
+      f.appendChild(i);
+    });
+    document.body.appendChild(f);
+    f.submit();
+    setTimeout(function () { f.remove(); }, 1000);
+  } catch (e) { /* never block the contact form */ }
+}
+
 // Contact form: sends to Alynne's Zoho CRM as a new Lead (same Web-to-Lead
 // form alynnedavis.com uses), tagged as coming from the Studio site.
 (function () {
@@ -75,6 +110,9 @@
     // auto-reply. Needs "Embodied Reclamation Studio" in the CRM Lead Source picklist.
     fd.append('Lead Source', 'Embodied Reclamation Studio');
     fd.append('Description', body);
+    if (data.get('newsletter') && !trapped && data.get('email')) {
+      subscribeToStudioLetters(String(data.get('email')), first, last);
+    }
     btn.disabled = true; btn.textContent = 'Sending…';
     fetch('https://crm.zoho.com/crm/WebToLeadForm', { method: 'POST', body: fd, mode: 'no-cors' })
       .then(function () { form.hidden = true; ok.style.display = 'block'; ok.focus(); })
