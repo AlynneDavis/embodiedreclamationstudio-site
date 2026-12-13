@@ -92,6 +92,7 @@ function subscribeToStudioLetters(email, first, last) {
     var first = parts.length > 1 ? parts.slice(0, -1).join(' ') : '';
     var last = parts.length > 1 ? parts[parts.length - 1] : name;
     var body = '[Embodied Reclamation Studio website]\n\n' +
+      '• Discovery call: ' + (data.get('discovery_call') ? 'YES, wants a free 30-minute call' : 'No') + '\n' +
       '• Interested in: ' + (data.get('interest') || 'Not given') + '\n' +
       '• Letters by email: ' + (data.get('newsletter') ? 'Yes please' : 'No') + '\n\n' +
       '▸ Message: ' + (data.get('message') || '');
