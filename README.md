@@ -23,3 +23,8 @@ Nothing right now. Studio email: hello@embodiedreclamationstudio.com (footer and
 - **Contact form** (`/contact/`) sends each message to Alynne's Zoho CRM as a new Lead, using the same Web-to-Lead form as alynnedavis.com. Each one is marked "[Embodied Reclamation Studio website]".
 - **Sign-up boxes** send people to the Substack subscribe page with their email filled in.
 - **Ten Minutes That Are Only Yours** links to the existing page on alynnedavis.com for now.
+
+## Foundations assessment
+
+- `/foundations/` is the client workbook for Embodied Self Discovery Foundations. It is a standalone page (not built by `build.py`), marked noindex, and not linked from the menu or sitemap: share the link with clients directly.
+- Answers save in the client's own browser only. The "Print or save as PDF" button lets her keep or share a copy. Sending answers to Alynne online is not connected yet (hook: `window.ERS_SEND`).

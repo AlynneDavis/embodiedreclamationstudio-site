@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundations assessment | Embodied Reclamation Studio</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Jost:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1C2142;--navy:#0B0B32;--gold:#D7AC57;--gold-d:#a8822f;--sage:#718F80;--teal:#4A7068;--parch:#F9F5EB;--paper:#fffdf7;--wash:#e8ece4;--line:#e2dcc8;--muted:#4a4a66;
+--display:Cinzel,"Times New Roman",serif;--it:"Cormorant Garamond",Georgia,serif;--body:Lora,Georgia,serif;--ui:Jost,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--parch);color:var(--navy);font:17px/1.65 var(--body);overflow-x:clip}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{text-wrap:balance;font-weight:500}
+p{text-wrap:pretty}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+header{background:var(--ink);color:var(--parch);position:relative;overflow:hidden;text-align:center;padding:48px 20px 56px}
+header .flow{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;pointer-events:none}
+header>*{position:relative}
+header .logo{width:min(300px,70vw);height:auto;display:block;margin:0 auto 22px}
+header h1{font:500 clamp(30px,5vw,46px)/1.1 var(--display);margin:0 0 8px;letter-spacing:.02em}
+header .sub{font:italic 400 clamp(20px,3vw,26px)/1.3 var(--it);color:var(--gold);margin:0 0 20px}
+header .tag{font:500 15px var(--display);letter-spacing:.18em;color:var(--parch);opacity:.9;margin:0}
+
+nav.steps{position:sticky;top:0;z-index:5;background:var(--parch);border-bottom:1px solid var(--line)}
+nav.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+nav.steps a{flex:none;font:500 15px var(--ui);color:var(--ink);text-decoration:none;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+nav.steps a:hover{border-color:var(--gold)}
+
+section{padding:56px 0 8px}
+.kicker{font:500 15px var(--ui);color:var(--teal);margin:0 0 4px}
+h2{font:500 clamp(28px,4vw,38px)/1.1 var(--display);color:var(--ink);margin:0 0 14px}
+h3{font:italic 500 26px/1.2 var(--it);color:var(--ink);margin:0 0 6px}
+.lead{font:italic 400 22px/1.45 var(--it);color:var(--muted);margin:0 0 26px}
+.note{font:14px/1.5 var(--ui);color:var(--muted)}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 22px 6px;margin:0 0 18px}
+label.q{display:block;margin:0 0 18px}
+label.q span{display:block;margin-bottom:8px}
+textarea,input[type=text],input[type=email]{width:100%;font:16px/1.5 var(--body);color:var(--navy);background:#fff;border:1px solid #d8d1bb;border-radius:10px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(215,172,87,.25)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.who label{font:500 15px var(--ui);color:var(--ink)}
+
+.wheelgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.wheelgrid{grid-template-columns:minmax(0,1fr)}}
+.wheelbox{position:sticky;top:76px;text-align:center}
+@media(max-width:760px){.wheelbox{position:static}}
+.wheelbox svg{width:100%;max-width:400px;height:auto}
+.wheelbox svg text{font-family:var(--ui)}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font:14px var(--ui);color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rate{border-bottom:1px solid var(--line);padding:14px 0}
+.rate:last-child{border:0}
+.rate .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rate b{font:500 17px var(--ui);color:var(--ink)}
+.rate .val{font:600 20px var(--display);color:var(--gold-d);min-width:2ch;text-align:right}
+.rate small{display:block;font:14px/1.4 var(--ui);color:var(--muted);margin:2px 0 6px}
+.rate input[type=range]{width:100%;accent-color:var(--teal);height:28px}
+.rate .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rate .row input[type=text]{flex:1 1 140px;padding:7px 10px;font-size:16px}
+.chip{font:14px var(--ui);display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;background:#fff;min-height:36px}
+.chip input{accent-color:var(--teal);margin:0}
+.chip:has(input:checked){border-color:var(--gold);background:#fbf3df}
+
+.rrrkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 26px}
+@media(max-width:620px){.rrrkey{grid-template-columns:minmax(0,1fr)}}
+.rrrkey div{border-radius:12px;padding:14px 16px;color:var(--parch)}
+.rrrkey b{display:block;font:500 20px var(--display);letter-spacing:.04em}
+.rrrkey span{font:15px/1.4 var(--ui)}
+.k1{background:var(--ink)}.k2{background:var(--teal)}.k3{background:var(--sage)}
+.group{font:500 22px var(--display);color:var(--ink);margin:34px 0 12px;display:flex;align-items:center;gap:12px}
+.group::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.6}
+details.area{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:0 0 12px}
+details.area[open]{border-color:var(--gold)}
+details.area summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:56px}
+details.area summary::-webkit-details-marker{display:none}
+details.area summary h3{margin:0;font-size:24px}
+details.area summary .st{font:14px var(--ui);color:var(--muted);flex:none}
+details.area summary .st.focus{color:var(--gold-d);font-weight:500}
+details.area .in{padding:0 20px 8px}
+.ph{display:block;font:500 13px var(--ui);color:var(--parch);border-radius:6px;padding:2px 9px;width:max-content;margin-bottom:6px}
+.ph.r1{background:var(--ink)}.ph.r2{background:var(--teal)}.ph.r3{background:var(--sage)}
+.coachnote{font:italic 16px/1.5 var(--it);color:var(--muted);border-left:3px solid var(--gold);padding-left:12px;margin:0 0 18px}
+
+.send{background:var(--ink);color:var(--parch);border-radius:18px;padding:32px 26px;margin:40px 0 0;text-align:center;position:relative;overflow:hidden}
+.send h2{color:var(--parch)}
+.send p{max-width:560px;margin:0 auto 18px}
+button{font:500 17px var(--ui);border-radius:999px;min-height:48px;padding:0 28px;cursor:pointer;border:1px solid var(--gold)}
+.btn{background:var(--gold);color:var(--navy)}
+.btn:hover{background:#e3bd6d}
+.ghost{background:transparent;color:var(--parch);margin-left:8px}
+.status{font:15px var(--ui);color:var(--gold);min-height:24px;margin-top:14px}
+
+footer{background:var(--ink);color:var(--parch);text-align:center;padding:40px 20px;margin-top:56px;font:15px var(--ui)}
+footer img{width:56px;height:auto;display:block;margin:0 auto 10px}
+footer .tag{font:500 14px var(--display);letter-spacing:.18em;color:var(--gold);margin:0 0 6px}
+footer a{color:var(--parch)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  @page{margin:.55in .6in}
+  footer,nav.steps,.send,.chip,.rate input,.rate .val,.fill,.note.scr{display:none!important}
+  body{background:#fff;font-size:11.5pt;line-height:1.5}
+  header,footer,.rrrkey div,.ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header{padding:30px 20px 34px}
+  section{padding-top:0}
+  #care,#begin,#wheel,#piece2,#rrr{break-before:page}
+  footer,.card.care,.pieces{break-inside:avoid}
+  .pause{break-inside:avoid;margin-top:20px}
+  h2,h3,.kicker,.group,summary{break-after:avoid}
+  .card,details.area{border-color:#ddd5bd;background:#fff}
+  label.q,.rate{break-inside:avoid}
+  textarea{min-height:76px;border-color:#c9c1a8;resize:none}
+  .wheelgrid{display:block}
+  .wheelbox{position:static;margin:0 auto 16px}
+  .wheelbox svg{max-width:330px}
+  #rates{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding-bottom:12px}
+  .rate{padding:10px 0;border-bottom:1px solid #eee}
+  .pr{display:block!important}
+  .group{margin-top:22px}
+  footer{margin-top:30px}
+}
+.pr{display:none}
+.care ul{margin:0;padding:0 0 14px 20px}.care li{margin:0 0 10px}
+.pieces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.pieces div{background:var(--wash);border-radius:12px;padding:14px 18px}
+.pieces b{display:block;font:500 20px var(--display);color:var(--ink)}
+.pieces span{display:block;font:500 15px var(--ui);color:var(--teal)}
+.pieces small{font:15px/1.4 var(--ui);color:var(--muted)}
+.pause{margin:44px auto 0;max-width:560px;text-align:center;font:italic 21px/1.45 var(--it);color:var(--teal);padding:18px 0;border-block:1px solid var(--line)}
+.chip.tender{margin:0 0 16px}
+
+.pr .sc{display:flex;gap:6px;margin:4px 0;font:12px var(--ui)}
+.pr .sc span{width:20px;height:20px;border:1px solid #bbb;border-radius:50%;display:grid;place-items:center}
+.pr .ln{font:12px var(--ui);color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <img class="flow" src="/assets/img/hero-flow.svg" alt="" aria-hidden="true">
+  <img class="logo" src="/assets/img/logo-full-light.png" alt="Embodied Reclamation Studio" width="500" height="379">
+  <h1>Embodied Self Discovery Foundations</h1>
+  <p class="sub">A whole-life map for coming home to yourself</p>
+  <p class="tag">THE ART OF BEING HUMAN</p>
+</header>
+
+<nav class="steps" aria-label="Sections"><div class="wrap">
+  <a href="#care">Before you begin</a><a href="#begin">Piece one</a><a href="#wheel">Life wheel</a><a href="#piece2">Piece two</a><a href="#rrr">Remember · Return · Reclaim</a><a href="#focus">Starting focus</a>
+</div></nav>
+
+<main class="wrap" id="form">
+  <section id="welcome">
+    <p class="lead">There are no right answers here, and nothing to get good at. Answer the way you would if nobody needed anything from you. A few words is enough, and you can leave anything blank.</p>
+    <div class="card who">
+      <label>Your name<input type="text" id="f_name" autocomplete="name"></label>
+      <label>Email<input type="email" id="f_email" autocomplete="email"></label>
+      <label>Today's date<input type="text" id="f_date"></label>
+    </div>
+    <p class="note scr">Your answers save on this device as you type, so you can come back and finish later. This is a coaching reflection, not a clinical assessment.</p>
+  </section>
+
+  <section id="care">
+    <h2>Before you begin</h2>
+    <div class="card care"><ul>
+      <li><b>Go at your own pace.</b> Do it in small pieces, five or ten minutes at a time. Stop whenever you like. Your answers will wait.</li>
+      <li><b>Answer in whatever way works for you.</b> A word, a list, a doodle, a voice note, or “let’s talk about this” all count.</li>
+      <li><b>Skip anything.</b> If a question feels like too much right now, leave it, or tick “tender, save for session” and we’ll come to it together, gently.</li>
+      <li><b>You don’t need to tell the whole story.</b> When a question asks about the past, a word or two is enough. You never have to go back into the details of hard experiences.</li>
+      <li><b>Notice your body as you go.</b> If you feel tense, foggy or far away, pause. Feet on the floor, a slower breath, a look around the room, a sip of water. Come back later, or not at all.</li>
+      <li><b>Nothing here is about fixing you.</b> There are no wrong answers, no good or bad numbers, and nothing to get right.</li>
+    </ul></div>
+    <div class="pieces">
+      <div><b>Piece one</b><span>Before our first session · about 15 minutes</span><small>Where you are starting from, and your life wheel</small></div>
+      <div><b>Piece two</b><span>Between our two sessions · 30 to 45 minutes, in small sittings</span><small>Reflections on the centre and the two areas you choose, then Remember, Return, Reclaim</small></div>
+    </div>
+  </section>
+
+  <section id="begin">
+    <p class="kicker">Piece one · Part 1</p>
+    <h2>Where you are starting from</h2>
+    <div class="card" id="part1"></div>
+  </section>
+
+  <p class="pause">A pause. Feet on the floor, a slower breath. Continue when you’re ready, or come back later.</p>
+  <section id="wheel">
+    <p class="kicker">Piece one · Part 2</p>
+    <h2>Your life wheel</h2>
+    <p>For each area, choose a number for how connected and at home you feel there right now. 1 means lost or neglected, 10 means alive and true to you. Then add one word for how it feels. Go with your first answer. There are no good or bad numbers; this is just where you are today.</p>
+    <p class="pr note">On paper: circle your number for each area, then shade each slice of the wheel out from the centre to match.</p>
+    <p class="note">Mark the two areas you most want to tend to, and the one that already feels like a resource you can lean on.</p>
+    <div class="wheelgrid">
+      <div class="wheelbox">
+        <svg id="wsvg" viewBox="0 0 400 400" role="img" aria-label="Your life wheel"></svg>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="card" id="rates"></div>
+    </div>
+  </section>
+
+  <p class="pause">That’s piece one. Thank you. Bring it to our first session, and save piece two for after.</p>
+  <section id="piece2" class="p2head">
+    <p class="kicker">Piece two</p>
+    <h2>Between our sessions</h2>
+    <p class="lead">Now that we’ve met and you’ve chosen your two areas, take this in small sittings. Only the centre and your two areas are needed. The rest are there if you feel drawn to them.</p>
+  </section>
+  <section id="areas">
+    <p class="kicker">Part 3</p>
+    <h2>Area reflections</h2>
+    <p>Each area walks the same path as the RRR Method™. Answer the centre and your two chosen areas; they open first. When a question asks about the past, a word or two is enough. Any area can be marked “tender, save for session.”</p>
+    <div class="rrrkey">
+      <div class="k1"><b>Remember</b><span>What did I learn here, and why did it make sense?</span></div>
+      <div class="k2"><b>Return</b><span>How is this area now, and what does my body notice?</span></div>
+      <div class="k3"><b>Reclaim</b><span>What do I want here, as who I really am?</span></div>
+    </div>
+    <div id="arealist"></div>
+  </section>
+
+  <p class="pause">A pause before you look across it all. Notice how your body feels right now.</p>
+  <section id="rrr">
+    <p class="kicker">Part 4</p>
+    <h2>Remember, Return, Reclaim</h2>
+    <p>Now look across everything you wrote, to find the threads that run through your whole life.</p>
+    <div id="part4"></div>
+  </section>
+
+  <section id="focus">
+    <p class="kicker">To close</p>
+    <h2>Your starting focus</h2>
+    <p>We will shape this together in our second session.</p>
+    <div class="card" id="part5"></div>
+  </section>
+
+  <div class="send">
+    <h2>When you're ready</h2>
+    <p>Your answers stay private on this device and browser, and you can come back to add to them any time. Bring them to our session, or save a copy as a PDF.</p>
+    <button class="btn" type="button" id="printbtn">Print or save as PDF</button>
+    <div class="status" id="status" role="status"></div>
+  </div>
+</main>
+
+<footer>
+  <img src="/assets/img/emblem-gold-small.png" alt="" width="160" height="143">
+  <p class="tag">THE ART OF BEING HUMAN</p>
+  <p>Embodied Reclamation Studio · Remember. Return. Reclaim.<br>hello@embodiedreclamationstudio.com</p>
+</footer>
+
+<script>
+{
+const P1=["What made you reach out now? What is happening in your life, or inside you, that says it is time?","If you had to describe how you feel about your life right now in three words, what would they be?","When did you last feel most like yourself? What were you doing, and who were you with?","What do you hope will be different in three months? How would you know, in your body and in your days?","What have you already tried, read or done to come back to yourself? What helped, and what didn't stick?","Is there anything you are afraid this process will ask of you?","What season of life are you in right now? (A relationship ending or beginning, children growing up, a career shift, a faith you are rethinking, a new understanding of how your brain works, a loss, or something else.)"];
+const G={centre:["At the centre","#D7AC57"],body:["Body","#4A7068"],mind:["Mind","#718F80"],spirit:["Spirit","#D7AC57"],life:["Life","#1C2142"]};
+const A=[
+{id:"self",g:"centre",n:"Your relationship with yourself",d:"How you speak to yourself, trust yourself, and treat your own needs",
+ q:["What did you learn you had to be to be loved or accepted? (Good, helpful, impressive, easy, small, strong...) When you make a mistake, whose voice does your inner critic sound like?","Which parts of you do you hide, soften or perform right now? What happens in your body when you do?","If you trusted yourself a little more, what is one thing you would do differently this week?"]},
+{id:"move",g:"body",n:"Body and movement",d:"Living in your body, sensation, strength, how you move and feel physically",
+ q:["What were you taught about your body growing up, out loud or without words?","Where in your body do you feel most at home? Where do you tend to leave or ignore? How do you like to move when nobody is watching?","What is your body asking for that you keep postponing?"]},
+{id:"food",g:"body",n:"Nourishment and food",d:"How you feed yourself, your relationship with eating, hunger, fullness and taste",
+ q:["What rules about eating did you grow up with or pick up along the way? Which ones still run quietly?","How would you describe your relationship with food right now? Can you notice when you are hungry, satisfied or full? Which foods, meals or rituals bring you comfort, pleasure or connection?","What does a nourishing day of eating look and feel like for you, not perfect, just caring?"],
+ note:"This is about care, pleasure and noticing, never weight, rules, or good and bad foods."},
+{id:"rest",g:"body",n:"Rest and rhythm",d:"Sleep, energy, pace, and permission to stop",
+ q:["What did you learn about rest? Did it have to be earned?","How are you sleeping, and how do you feel when you wake? What happens inside you when you stop and do nothing? When is your energy highest and lowest?","What would a rhythm that fits you, rather than everyone else, look like?"]},
+{id:"mind",g:"mind",n:"Mind and attention",d:"Your thoughts, focus, inner critic, and how your brain likes to work",
+ q:["What have you been told you are “too much” or “not enough” of? What stories about yourself do you replay?","What fills your mind most days: planning, worrying, replaying, creating? How does your brain like to work, and when does it scatter?","Which story would you like to put down, and what would you rather tell yourself?"]},
+{id:"emo",g:"mind",n:"Emotions",d:"Noticing, allowing and expressing what you feel",
+ q:["What did you learn to do with big feelings growing up? Which feelings were off limits?","Which feelings come easily now? Where do you notice emotions in your body before you name them? Is there grief for the parts of yourself you set aside?","Which feeling would you like to give yourself more room for?"]},
+{id:"spirit",g:"spirit",n:"Spirit and meaning",d:"Faith, spiritual practice, intuition, awe, what feels sacred",
+ q:["Was there a time your spiritual life felt alive? What changed? Did any spiritual or religious messages teach you to distrust yourself or your body?","What does spirituality mean to you right now? It can be faith, nature, intuition, art, or something without a name. Where do you feel awe or wonder? How does your intuition speak to you?","What would a spiritual life on your own terms look like?"]},
+{id:"play",g:"spirit",n:"Creativity, play and pleasure",d:"Making, beauty, joy, delight, and pleasure you don't have to earn",
+ q:["What did you love to make, do or play with as a child? What did you learn about pleasure and joy?","When did you last make something just because you wanted to, with no need to be good at it? What brings you delight now?","What would you create, explore or enjoy if nobody would judge it?"]},
+{id:"love",g:"life",n:"Relationships and love",d:"Partner, family, friends, community; giving and receiving",
+ q:["What did you learn about giving, receiving and what you have to do to be loved?","Who do you feel most yourself with? Who do you shrink or perform around? What do you tolerate that you wish you didn't?","What do you want to ask for in your relationships? Where do you long for more belonging or community?"]},
+{id:"work",g:"life",n:"Work and purpose",d:"Work, calling, contribution, and how you spend your days",
+ q:["What did you learn about your worth and achievement?","How do you feel about how you spend most of your days? Does your work feel like an expression of you, or a role you play?","What contribution would feel meaningful to you now, in this season?"]},
+{id:"home",g:"life",n:"Home and environment",d:"Your space, nature, and the places that hold you",
+ q:["What did home feel like growing up? Was there space that was yours?","Does your home hold you now, or feel like another job to manage? How do you feel in nature or beauty?","What one change to your surroundings would help you feel more at ease?"]},
+{id:"money",g:"life",n:"Money and resources",d:"Your relationship with money, security and receiving",
+ q:["What did you learn about money, deserving and receiving growing up?","What feelings come up when you think about money? Do your spending and saving reflect what you value?","What would feeling resourced, not just secure, mean to you?"]}];
+const P4=[["Remember","Who you became and why it made sense",["Looking across your answers, what agreements do you notice you have been keeping? (I will be easy. I will not need much. I will be the one who copes.)","Where do you notice “when… then” hope? (When I finally get it right, then I can rest.)","What did these patterns protect you from? How did they help you get here?"]],
+["Return","Coming back to yourself",["Which areas feel most alive in your body when you think about them? Which feel numb or far away?","What already nourishes you that you could do a little more of?","What do you know you are allowed to do, but can't yet feel safe doing? (Rest, say no, take up space, enjoy something…)"]],
+["Reclaim","Living as who you are",["If you were living fully as yourself, what would be different on a regular Tuesday?","What is one agreement you are ready to start questioning?","What part of yourself would you like to welcome back first?"]],
+["Compassionate honesty","Telling yourself the truth without abandoning yourself",["What is one true thing you noticed while filling this in that you would like to hold gently, without judging yourself for it?"]]];
+const P5=["The two areas I most want to tend to","The area I can lean on as a resource","One agreement I am ready to question","One small, nourishing practice I will try first","How I will know something is shifting","What support I need from my coach","Right now, coming home to myself would mean…"];
+const PH=["Remember","Return","Reclaim"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ta=(id,label)=>`<label class="q"><span>${esc(label)}</span><textarea id="${id}" rows="3"></textarea></label>`;
+
+document.getElementById("part1").innerHTML=P1.map((q,i)=>ta("p1_"+i,(i+1)+". "+q)).join("");
+document.getElementById("rates").innerHTML=A.map(a=>`<div class="rate"><div class="top"><b>${esc(a.n)}</b><span class="val" id="v_${a.id}">5</span></div><small>${esc(G[a.g][0])} · ${esc(a.d)}</small>
+<div class="pr"><div class="sc">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<span>${n}</span>`).join("")}</div><div class="ln">One word: ______________ &nbsp; ☐ Tend to &nbsp; ☐ Resource</div></div>
+<input type="range" min="1" max="10" value="5" id="r_${a.id}" aria-label="${esc(a.n)} rating">
+<div class="row"><input type="text" id="w_${a.id}" placeholder="One word" aria-label="${esc(a.n)} in one word">
+<label class="chip"><input type="checkbox" id="t_${a.id}">Tend to</label><label class="chip"><input type="checkbox" id="s_${a.id}">Resource</label></div></div>`).join("");
+document.getElementById("legend").innerHTML=["body","mind","spirit","life"].map(g=>`<span><i style="background:${G[g][1]}"></i>${G[g][0]}</span>`).join("")+`<span><i style="background:#fbf3df;border:1px solid #D7AC57"></i>You, at the centre</span>`;
+
+let last="";
+document.getElementById("arealist").innerHTML=A.map(a=>{
+  const h=a.g!==last?`<div class="group">${esc(G[a.g][0])}</div>`+(a.g==="body"?`<p class="coachnote">These questions are about how your body feels and what it needs, never about how it looks, its size, or any numbers.</p>`:""):"";last=a.g;
+  return h+`<details class="area" id="d_${a.id}"><summary><h3>${esc(a.n)}</h3><span class="st" id="st_${a.id}"></span></summary><div class="in">
+<label class="chip tender"><input type="checkbox" id="x_${a.id}">Tender, save for session</label><span class="pr ln">☐ Tender, save for session</span>
+${a.note?`<p class="coachnote">${esc(a.note)}</p>`:""}
+${a.q.map((q,i)=>`<label class="q"><span class="ph r${i+1}">${PH[i]}</span><span>${esc(q)}</span><textarea id="a_${a.id}_${i}" rows="3"></textarea></label>`).join("")}</div></details>`}).join("");
+document.getElementById("part4").innerHTML=P4.map((b,j)=>`<div class="card"><h3>${esc(b[0])}</h3><p class="note" style="margin-top:0">${esc(b[1])}</p>${b[2].map((q,i)=>ta(`p4_${j}_${i}`,q)).join("")}</div>`).join("");
+document.getElementById("part5").innerHTML=P5.map((q,i)=>ta("p5_"+i,q)).join("");
+
+/* wheel */
+const svg=document.getElementById("wsvg"),C=200,R0=46,R1=176,ring=A.slice(1);
+const pt=(r,a)=>[C+r*Math.sin(a),C-r*Math.cos(a)];
+function wedge(r,a0,a1){const[x0,y0]=pt(R0,a0),[x1,y1]=pt(r,a0),[x2,y2]=pt(r,a1),[x3,y3]=pt(R0,a1);return `M${x0} ${y0}L${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${R0} ${R0} 0 0 0 ${x0} ${y0}Z`}
+function draw(){
+  const n=ring.length,step=2*Math.PI/n;let s="";
+  for(let k=1;k<=10;k++)s+=`<circle cx="${C}" cy="${C}" r="${R0+(R1-R0)*k/10}" fill="none" stroke="#e2dcc8" stroke-width="${k%5?0.6:1.2}"/>`;
+  ring.forEach((a,i)=>{const a0=i*step,a1=a0+step,v=+document.getElementById("r_"+a.id).value,r=R0+(R1-R0)*v/10,col=G[a.g][1];
+    const[lx,ly]=pt(R0,a0),[ex,ey]=pt(R1+4,a0);
+    s+=`<path d="${wedge(R1,a0+.01,a1-.01)}" fill="${col}" opacity=".08"/><path class="fill" d="${wedge(r,a0+.01,a1-.01)}" fill="${col}" opacity="${document.getElementById("t_"+a.id).checked?1:.78}" stroke="${document.getElementById("t_"+a.id).checked?"#a8822f":"none"}" stroke-width="2"/><line x1="${lx}" y1="${ly}" x2="${ex}" y2="${ey}" stroke="#d8d1bb" stroke-width=".8"/>`;
+    const mid=a0+step/2,[tx,ty]=pt(R1+14,mid),short=a.n.split(/ and |,/)[0];
+    const anc=Math.abs(Math.sin(mid))<.2?"middle":(Math.sin(mid)>0?"start":"end");
+    s+=`<text x="${tx}" y="${ty+4}" font-size="11.5" fill="#1C2142" text-anchor="${anc}">${esc(short)}</text>`});
+  const cv=+document.getElementById("r_self").value;
+  s+=`<circle cx="${C}" cy="${C}" r="${R0-3}" fill="#fbf3df" stroke="#D7AC57" stroke-width="${1+cv/3}"/><text x="${C}" y="${C-2}" font-size="14" text-anchor="middle" fill="#1C2142" font-weight="500">You</text><text class="fill" x="${C}" y="${C+16}" font-size="13" text-anchor="middle" fill="#a8822f">${cv}</text>`;
+  svg.setAttribute("viewBox","-40 -10 480 420");svg.innerHTML=s;
+  A.forEach(a=>{document.getElementById("v_"+a.id).textContent=document.getElementById("r_"+a.id).value;
+    const t=document.getElementById("t_"+a.id).checked,r=document.getElementById("s_"+a.id).checked,st=document.getElementById("st_"+a.id);
+    const x=document.getElementById("x_"+a.id).checked;st.textContent=t?"To tend to":r?"Your resource":x?"Saved for session":(a.id==="self"?"":"Optional");st.className="st"+(t?" focus":"")});
+}
+
+/* save + restore */
+const KEY="erstudio-foundations-v1";
+const fields=()=>[...document.querySelectorAll("#form input,#form textarea")];
+function collect(){const o={};fields().forEach(f=>o[f.id]=f.type==="checkbox"?f.checked:f.value);return o}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(collect()))}catch(e){}}
+try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");fields().forEach(f=>{if(f.id in o){if(f.type==="checkbox")f.checked=!!o[f.id];else f.value=o[f.id]}})}catch(e){}
+const d=document.getElementById("f_date");if(!d.value){const t=new Date();d.value=t.toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})}
+A.forEach(a=>{if(document.getElementById("t_"+a.id).checked)document.getElementById("d_"+a.id).open=true});
+draw();
+document.getElementById("form").addEventListener("input",e=>{
+  const id=e.target.id;
+  if(id.startsWith("t_")&&e.target.checked){const on=A.filter(a=>document.getElementById("t_"+a.id).checked);if(on.length>2){e.target.checked=false;document.getElementById("status").textContent="You can mark two areas to tend to.";}else document.getElementById("d_"+id.slice(2)).open=true}
+  if(id.startsWith("s_")&&e.target.checked)A.forEach(a=>{if("s_"+a.id!==id)document.getElementById("s_"+a.id).checked=false});
+  if(/^(r|t|s|x)_/.test(id))draw();save()});
+
+document.getElementById("printbtn").addEventListener("click",()=>{save();document.querySelectorAll("details.area").forEach(d=>d.open=true);window.print()});
+/* send: connected once the answer destination is chosen */
+window.ERS_SEND=window.ERS_SEND||null;
+document.getElementById("sendbtn")?.addEventListener("click",async()=>{
+  const st=document.getElementById("status");save();
+  if(!document.getElementById("f_name").value.trim()||!document.getElementById("f_email").value.trim()){st.textContent="Please add your name and email at the top first.";document.getElementById("f_name").focus();return}
+  if(!window.ERS_SEND){st.textContent="Preview only: sending is not connected yet. Your answers are saved on this device.";return}
+  st.textContent="Sending…";
+  try{await window.ERS_SEND(collect(),A,P1,P4,P5);st.textContent="Thank you. Your reflections are on their way to Alynne."}catch(e){st.textContent="That didn't go through. Your answers are saved here; please try again in a moment."}
+});
+}
+</script>
+</body>
+</html>
